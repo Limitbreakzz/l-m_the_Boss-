@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-table: #f2f5f1;
+  --bg-card: #ffffff;
+  --bg-subtle: #e4ebe2;
+  --border-card: #d2ddd0;
+  --ink-primary: #141c16;
+  --ink-secondary: #4d5e52;
+  --accent-boss: #b45309;
+  --accent-cash: #15803d;
+  --accent-deal: #1d4ed8;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-table: #0e1411;
+  --bg-card: #161f1a;
+  --bg-subtle: #202c25;
+  --border-card: #2c3d33;
+  --ink-primary: #f1f6f2;
+  --ink-secondary: #98ad9f;
+  --accent-boss: #f59e0b;
+  --accent-cash: #4ade80;
+  --accent-deal: #60a5fa;
+}
+
+html {
+  caret-color: var(--accent-cash);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-table);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', 'Anuphan', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Space Grotesk', 'Anuphan', system-ui, sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabletop-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 10px 28px -18px rgba(26, 24, 21, 0.22);
+}
+
+.dark .tabletop-card {
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.55);
+}
+
+button, a, input, select {
+  touch-action: manipulation;
+  outline: none;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent-boss);
+  outline-offset: 2px;
+}
+
+@keyframes cardPop {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-card-pop {
+  animation: cardPop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
